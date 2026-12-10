@@ -1,0 +1,17 @@
+# tasks.md: small steps in order
+
+- [ ] Task 1 (R2): In `khata.js`, write `parseAmount(text)`. It accepts only whole rupees above 0 and refuses empty, `0`, `-5`, `50.5`, `abc` and `1,000` with the message "Enter whole rupees above 0, with no commas or decimals." Write the tests first in `tests/khata.test.js`. Check: `node --test` passes, and `"500"` is accepted while all six bad inputs are refused.
+
+- [ ] Task 2 (R1): In `khata.js`, write `normalizePhone(text)` and `addCustomer(state, {name, phone, limit})`. A name (not spaces only), a phone and a limit (whole rupees above 0, using `parseAmount`) are required. Phone numbers are cleaned to `03XXXXXXXXX` so `0300-1234567` and `+92 300 1234567` count as the same number, and a duplicate is refused. Check: tests pass for a valid customer, a missing name, a spaces-only name, a bad phone, limits `0`, `-5` and `50.5`, the same phone in two formats (refused), and the same name with different phones (allowed).
+
+- [ ] Task 3 (R3): In `khata.js`, write `emptyState()` and `balanceOf(state, customerId)`. Balance is all udhaar minus all payments for that one customer, worked out each time from the transactions list and never saved. Check: with two customers who have different udhaar and payments, each shows its own correct balance, and a new customer shows 0.
+
+- [ ] Task 4 (R2, R4): In `khata.js`, write `addUdhaar(state, customerId, text)`. It checks the amount with `parseAmount`, then refuses if balance + amount is above the limit. Exactly at the limit is allowed. The message gives the amount, the new balance, the limit and how much more is allowed. Check: with limit 5,000 and balance 4,000, udhaar of 1,000 is allowed, then 1 more rupee is refused.
+
+- [ ] Task 5 (R2, R5): In `khata.js`, write `receivePayment(state, customerId, text)`. It checks the amount, then refuses if it is more than the balance. Paying the exact full balance is allowed. A payment on a zero balance is refused with its own message. Check: a payment equal to the balance leaves 0, one rupee more is refused with "Payment of Rs {amount} is more than the balance of Rs {balance}.", and a payment on balance 0 is refused.
+
+- [ ] Task 6 (R6): Make `addCustomer`, `addUdhaar` and `receivePayment` all return `{ok:true, state:newState}` or `{ok:false, error}`, and never change the old state. Check: one test runs every refusal case from Tasks 1 to 5 and confirms the state afterwards is identical to a copy taken before, and that each refusal returns a clear message.
+
+- [ ] Task 7 (R7): In `store.js`, write `load()` and `save(state)` using the `localStorage` key `minikhata.v1`. Empty, broken or wrong-shape saved data must load as an empty khata, and a failed save must show a message. Check: a test with a fake `localStorage` shows that save then load gives identical data, and that broken JSON loads as an empty khata without crashing.
+
+- [ ] Task 8 (R1 to R7): Build `index.html` for phones: an add-customer form, a customer list showing name, phone, balance, limit and remaining credit, an "Add udhaar" and a "Receive payment" box per customer, and a message bar. Each button calls the logic, and only when `ok` is true does it call `save` and redraw; on a refusal it shows the message and changes nothing. Check: on a phone-size screen, add three customers, trigger every refusal, test both boundaries (exactly at the limit, exactly the full balance), then refresh after a refusal and after a success. Nothing changes after the refusal, and everything is still there after the success.
