@@ -24,7 +24,6 @@
 - The three "add" functions return `{ ok: true }` or `{ ok: false, error: "clear message" }`
 
 ## My rules (add 3 to 5 of your own)
-Write rules about HOW AI should work, not new features.
-Never update the client-brief.md file its only for read.
-Always write and run test cases after completing the feature and run that test.
-use npm for installing 
+ - Never update the client-brief.md file its only for read.
+ - Always write and run test cases after completing the feature  - and run that test.
+   use npm for installing 
