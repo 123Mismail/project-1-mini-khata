@@ -1,8 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Mini Khata</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Khata</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px 14px 40px;
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      color: #1f2a24;
+      background: #f3f1ea;
+    }
+
+    header, main { max-width: 520px; margin: 0 auto; }
+
+    header h1 { margin: 0; font-size: 1.7rem; }
+    .tagline { margin: 2px 0 16px; color: #5b665f; }
+
+    .message {
+      max-width: 520px;
+      margin: 0 auto 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .message.success { background: #dff3e6; color: #14532d; }
+    .message.error { background: #fbe0dc; color: #7f1d1d; }
+
+    .panel, .customer {
+      max-width: 520px;
+      margin: 0 auto 16px;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid #e2ded3;
+      border-radius: 14px;
+    }
+
+    h2 { margin: 0 0 12px; font-size: 1.2rem; }
+    .customer h2 { margin-bottom: 4px; }
+    .phone { margin: 0 0 12px; color: #5b665f; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 0 0 14px;
+      padding: 10px;
+      background: #f7f5ef;
+      border-radius: 10px;
+    }
+    .stat dt { margin: 0; font-size: 0.75rem; color: #5b665f; }
+    .stat dd { margin: 2px 0 0; font-weight: 700; }
+
+    form label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    input {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      padding: 11px 12px;
+      font: inherit;
+      border: 1px solid #cfc9bb;
+      border-radius: 9px;
+      background: #fff;
+    }
+    input:focus { outline: 2px solid #2f6f4f; outline-offset: 1px; }
+
+    button {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      font: inherit;
+      font-weight: 700;
+      color: #fff;
+      background: #2f6f4f;
+      border: 0;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    button:active { background: #24563d; }
+
+    .entry {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #ddd7ca;
+    }
+    .entry h3 { margin: 0 0 10px; font-size: 1rem; }
+
+    .empty { margin: 0; color: #5b665f; }
+  </style>
+</head>
 <body>
-  <h1>Mini Khata</h1>
-  <p>Not built yet. Write the specs first.</p>
+  <header>
+    <h1>Mini Khata</h1>
+    <p class="tagline">Udhaar and payments for your shop</p>
+  </header>
+
+  <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+  <main>
+    <section class="panel">
+      <h2>Add customer</h2>
+      <form id="add-customer-form">
+        <label>Name
+          <input id="customer-name" name="name" type="text" autocomplete="name" required>
+        </label>
+        <label>Phone
+          <input id="customer-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+        </label>
+        <label>Udhaar limit (Rs)
+          <input id="customer-limit" name="limit" type="text" inputmode="numeric" placeholder="e.g. 5000" required>
+        </label>
+        <button type="submit">Add customer</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Customers</h2>
+      <div id="customer-list">
+        <p class="empty">Loading...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>
